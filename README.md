@@ -9,10 +9,11 @@ Proyek Akhir Cloud Computing Week 14 yang mengimplementasikan layanan REST API p
 - **Network & Security:** Security Group (`ecs-j03kfp5w`, *inbound* TCP Port `8080`) & IAM Role (`PipelineRole`)
 
 ## Struktur Repositori
-- `app.py` — Aplikasi utama REST API berbasis Flask dengan integrasi pembacaan dan penulisan data runtime ke Amazon S3 (`boto3`).
-- `Dockerfile` — Konfigurasi *build* kontainer Python agar aplikasi siap dijalankan secara *stateless* di AWS Fargate.
+- `app.py` — Aplikasi utama REST API berbasis Flask yang aktif digunakan pada kontainer Amazon ECS Fargate.
+- `Dockerfile` — Konfigurasi *build* kontainer Python untuk `app.py`.
 - `requirements.txt` — Daftar dependensi Python (`Flask`, `boto3`).
 - `README.md` — Dokumentasi arsitektur, entitas data, *endpoint*, dan alur *deployment*.
+- `lambda_function.py` — *(Deprecated / Tidak digunakan)* Prototipe kode AWS Lambda dari rancangan awal sebelum migrasi ke arsitektur kontainer ECS Fargate akibat pembatasan izin IAM pada *sandbox* AWS Academy.
 
 ## Entitas Data (`LoanItem`)
 - `loan_id` (String): ID unik transaksi peminjaman (contoh: `LN-001`)
